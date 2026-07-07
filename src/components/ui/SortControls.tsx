@@ -43,7 +43,7 @@ export function SortControls({
         </Select>
       </FormControl>
 
-      <FormControl size="small" sx={{ minWidth: 80 }}>
+      <FormControl size="small" sx={{ minWidth: 80 }} disabled={!field}>
         <InputLabel>Direction</InputLabel>
         <Select
           label="Direction"

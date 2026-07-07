@@ -17,6 +17,7 @@ export function SearchBar({ value, onChange, sx }: Props) {
       value={value}
       onChange={(e) => onChange(e.target.value)}
       sx={sx}
+      autoFocus
     />
   );
 }

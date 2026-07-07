@@ -1,6 +1,6 @@
 import axios from 'axios'
 
-const BASE = 'https://dummyjson.com'
+const BASE = import.meta.env.VITE_API_BASE_URL
 
 export type Product = {
   id: number
@@ -27,28 +27,19 @@ export async function fetchProducts({
   limit = 10,
   search = '',
   category,
+  sortBy,
+  order,
 }: {
   page?: number
   limit?: number
   search?: string
   category?: string
+  sortBy?: string
+  order?: 'asc' | 'desc'
 }): Promise<ProductsResponse> {
-  const skip = (page - 1) * limit
-
-  if (category) {
-    const url = `${BASE}/products/category/${encodeURIComponent(category)}`
-    const res = await axios.get<ProductsResponse>(url, { params: { limit, skip } })
-    return res.data
-  }
-
-  if (search) {
-    const url = `${BASE}/products/search`
-    const res = await axios.get<ProductsResponse>(url, { params: { q: search, limit, skip } })
-    return res.data
-  }
-
-  const url = `${BASE}/products`
-  const res = await axios.get<ProductsResponse>(url, { params: { limit, skip } })
+  const res = await axios.get<ProductsResponse>(`${BASE}/products`, {
+    params: { page, limit, q: search, category, sortBy, order },
+  })
   return res.data
 }
 
@@ -59,6 +50,6 @@ export type Category = {
 }
 
 export async function fetchCategories(): Promise<Category[]> {
-  const res = await axios.get<Category[]>(`${BASE}/products/categories`)
+  const res = await axios.get<Category[]>(`${BASE}/categories`)
   return res.data
 }
