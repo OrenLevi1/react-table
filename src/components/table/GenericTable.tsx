@@ -22,26 +22,28 @@ type Props<T> = {
 
 export function GenericTable<T>({ columns, data }: Props<T>) {
   return (
-    <TableContainer component={Paper} className={styles.tableRoot}>
-      <Table size="small">
+    <TableContainer component={Paper} elevation={0} className={styles.tableRoot}>
+      <Table size="medium">
         <TableHead>
           <TableRow>
             {columns.map((col) => (
-              <TableCell key={col.key} className={styles.tableHeader}>
-                {col.header}
-              </TableCell>
+              <TableCell key={col.key}>{col.header}</TableCell>
             ))}
           </TableRow>
         </TableHead>
         <TableBody>
           {data.map((row: any) => (
-            <TableRow key={row.id}>
+            <TableRow key={row.id} hover className={styles.row}>
               {columns.map((col) => {
                 const raw = col.render ? col.render(row) : (row as any)[col.key]
                 const isEmpty = raw === null || raw === undefined || (typeof raw === 'string' && raw.toString().trim() === '')
                 return (
                   <TableCell key={col.key} className={styles.cell}>
-                    {isEmpty ? <Chip label="No Information" size="small" /> : raw}
+                    {isEmpty ? (
+                      <Chip label="No data" size="small" variant="outlined" sx={{ color: 'text.disabled', borderColor: 'divider' }} />
+                    ) : (
+                      raw
+                    )}
                   </TableCell>
                 )
               })}

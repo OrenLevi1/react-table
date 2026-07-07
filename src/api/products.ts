@@ -38,7 +38,7 @@ export async function fetchProducts({
   order?: 'asc' | 'desc'
 }): Promise<ProductsResponse> {
   const res = await axios.get<ProductsResponse>(`${BASE}/products`, {
-    params: { page, limit, q: search, category, sortBy, order },
+    params: { page, limit, search, category, sortBy, order },
   })
   return res.data
 }
