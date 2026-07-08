@@ -1,4 +1,6 @@
 import TextField from "@mui/material/TextField";
+import InputAdornment from "@mui/material/InputAdornment";
+import SearchRoundedIcon from "@mui/icons-material/SearchRounded";
 
 import type { SxProps } from "@mui/system";
 
@@ -13,11 +15,20 @@ export function SearchBar({ value, onChange, sx }: Props) {
     <TextField
       variant="outlined"
       size="small"
-      placeholder="Search..."
+      placeholder="Search products…"
       value={value}
       onChange={(e) => onChange(e.target.value)}
       sx={sx}
       autoFocus
+      slotProps={{
+        input: {
+          startAdornment: (
+            <InputAdornment position="start">
+              <SearchRoundedIcon fontSize="small" sx={{ color: "text.secondary" }} />
+            </InputAdornment>
+          ),
+        },
+      }}
     />
   );
 }

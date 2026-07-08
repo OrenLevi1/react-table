@@ -1,5 +1,7 @@
 .container {
-  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
 }
 
 .controls {
@@ -7,7 +9,7 @@
   gap: 12px;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 12px;
+  padding: 20px;
   flex-wrap: wrap;
 }
 
@@ -26,8 +28,11 @@
 }
 
 .pagination {
-  margin-top: 12px;
+  padding: 16px 20px;
+  border-top: 1px solid var(--border);
   display: flex;
   justify-content: space-between;
   align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
 }
